@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeriVet · Consultório Veterinário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --green: #2d6a4f;
+        --green-mid: #40916c;
+        --green-light: #b7e4c7;
+        --green-pale: #d8f3dc;
+        --cream: #faf7f2;
+        --cream2: #f1ebe0;
+        --brown: #6b4f3a;
+        --text: #1c1c1c;
+        --muted: #6b7280;
+        --border: rgba(45, 106, 79, 0.15);
+        --radius: 16px;
+        --radius-sm: 10px;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--cream);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      /* ── NAVBAR ── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(250, 247, 242, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 0.9rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      /* 👇 troque o src pela logo real: src="fotos/logo.png" */
+      .nav-logo img {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        object-fit: contain;
+      }
+
+      .nav-logo-placeholder {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--green-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      .nav-brand {
+        font-family: "Fraunces", serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--green);
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--green);
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 999px;
+        transition: background 0.15s;
+      }
+
+      .nav-cta:hover {
+        background: var(--green-mid);
+      }
+      .nav-cta svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        padding: 5rem 1.5rem 4rem;
+        max-width: 860px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: center;
+          padding: 3rem 1.5rem 2.5rem;
+          gap: 2rem;
+        }
+        .hero-visual {
+          order: -1;
+        }
+        .hero-badges {
+          justify-content: center;
+        }
+        .cta-group {
+          justify-content: center;
+        }
+      }
+
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--green);
+        background: var(--green-pale);
+        padding: 5px 13px;
+        border-radius: 999px;
+        margin-bottom: 1.2rem;
+      }
+
+      .hero h1 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(2rem, 5.5vw, 3.2rem);
+        font-weight: 700;
+        line-height: 1.12;
+        color: var(--text);
+        margin-bottom: 0.9rem;
+      }
+
+      .hero h1 em {
+        font-style: italic;
+        color: var(--green);
+      }
+
+      .hero-sub {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.7;
+        font-weight: 400;
+        margin-bottom: 1.8rem;
+        max-width: 380px;
+      }
+
+      .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 2rem;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--green);
+        background: var(--green-pale);
+        border: 1px solid var(--green-light);
+        padding: 4px 11px;
+        border-radius: 999px;
+      }
+
+      .badge svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .cta-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          transform 0.15s,
+          opacity 0.15s,
+          box-shadow 0.15s;
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      .btn-whatsapp {
+        background: #25d366;
+        color: #fff;
+        box-shadow: 0 4px 16px rgba(37, 211, 102, 0.25);
+      }
+      .btn-whatsapp:hover {
+        opacity: 0.88;
+      }
+
+      .btn-instagram {
+        background: linear-gradient(
+          135deg,
+          #f09433,
+          #e6683c,
+          #dc2743,
+          #cc2366,
+          #bc1888
+        );
+        color: #fff;
+      }
+      .btn-instagram:hover {
+        opacity: 0.88;
+      }
+
+      .btn-ligar {
+        background: var(--cream2);
+        color: var(--green);
+        border: 1.5px solid var(--green-light);
+      }
+      .btn-ligar:hover {
+        background: var(--green-pale);
+      }
+
+      /* ── HERO VISUAL ── */
+      .hero-visual {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-visual-circle {
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: var(--green-pale);
+        border: 3px solid var(--green-light);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-visual-circle img {
+        width: 108%;
+        height: 108%;
+        object-fit: cover;
+        object-position: 70% center;
+        background: #fff;
+        display: block;
+      }
+
+      /*
+      👇 FOTO HERO / LOGO GRANDE
+      Quando tiver: DELETE o .hero-photo-placeholder
+      e DESCOMENTE o <img> no HTML abaixo
+    */
+
+      .hero-pill {
+        position: absolute;
+        bottom: 16px;
+        right: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 10px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--green);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .hero-pill svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* ── VÍDEO ── */
+      .video-section {
+        background: var(--green);
+        padding: 4rem 1.5rem;
+      }
+
+      .video-inner {
+        max-width: 760px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .video-inner .section-label {
+        color: var(--green-light);
+      }
+
+      .video-inner h2 {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 2rem;
+      }
+
+      .video-wrapper {
+        border-radius: var(--radius);
+        overflow: hidden;
+        position: relative;
+        background: rgba(0, 0, 0, 0.3);
+      }
+
+      .carousel-player {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: 1000px;
+        min-height: 320px;
+        overflow: hidden;
+        border-radius: var(--radius);
+        background: #000;
+      }
+
+      .carousel-player video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #000;
+        display: block;
+      }
+
+      /*
+      👇 VÍDEO
+      Quando tiver o arquivo: DELETE .video-placeholder
+      e DESCOMENTE o <video> no HTML abaixo
+    */
+      .video-placeholder {
+        width: 100%;
+        aspect-ratio: 16/9;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 13px;
+        font-weight: 500;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: var(--radius);
+        padding: 2rem;
+        text-align: center;
+        line-height: 1.6;
+      }
+
+      .video-placeholder svg {
+        width: 48px;
+        height: 48px;
+        opacity: 0.4;
+      }
+
+      /* ── SERVIÇOS ── */
+      .section {
+        padding: 5rem 1.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .section-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--green-mid);
+        margin-bottom: 0.6rem;
+      }
+
+      .section-title {
+        font-family: "Fraunces", serif;
+        font-size: clamp(1.7rem, 4vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 2.5rem;
+        color: var(--text);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 18px;
+      }
+
+      .service-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 32px rgba(45, 106, 79, 0.1);
+      }
+
+      .service-card img,
+      .service-img {
+        width: 100%;
+        height: 175px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .service-img-placeholder {
+        width: 100%;
+        height: 175px;
+        background: var(--green-pale);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--green-mid);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .service-img-placeholder svg {
+        width: 32px;
+        height: 32px;
+        opacity: 0.45;
+      }
+
+      .service-body {
+        padding: 1.1rem 1.3rem 1.4rem;
+      }
+
+      .service-icon {
+        font-size: 22px;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      .service-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        color: var(--text);
+      }
+
+      .service-desc {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      /* ── DIFERENCIAIS ── */
+      .diferenciais {
+        background: var(--cream2);
+        padding: 4rem 1.5rem;
+      }
+
+      .dif-inner {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .dif-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-top: 2.5rem;
+      }
+
+      .dif-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .dif-card .icon-wrap {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: var(--green-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.3rem;
+      }
+
+      .dif-card .icon-wrap svg {
+        width: 22px;
+        height: 22px;
+        color: var(--green);
+      }
+
+      .dif-card h4 {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .dif-card p {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* ── MAPA ── */
+      .map-section {
+        padding: 0 1.5rem 5rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .map-address {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 1.2rem;
+      }
+
+      .map-address svg {
+        width: 16px;
+        height: 16px;
+        color: var(--green-mid);
+        flex-shrink: 0;
+      }
+
+      .map-wrapper {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        height: 340px;
+      }
+
+      .map-wrapper iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+
+      .map-placeholder {
+        width: 100%;
+        height: 100%;
+        background: var(--green-pale);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: var(--green-mid);
+        font-size: 13px;
+        text-align: center;
+        padding: 1rem;
+        line-height: 1.6;
+      }
+
+      .map-placeholder svg {
+        width: 38px;
+        height: 38px;
+        opacity: 0.4;
+      }
+
+      /* ── RODAPÉ ── */
+      /* ── CARROSSEL DE VÍDEOS ── */
+      .carousel {
+        width: 100%;
+      }
+      .carousel-player {
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: #000;
+        margin-bottom: 1.2rem;
+      }
+      .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.2rem;
+        margin-bottom: 0.8rem;
+      }
+      .carousel-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+        flex-shrink: 0;
+      }
+      .carousel-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+      .carousel-btn:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.6);
+      }
+      .carousel-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+      .carousel-counter {
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.85);
+        min-width: 48px;
+        text-align: center;
+      }
+      .carousel-dots {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.25);
+        cursor: pointer;
+        padding: 0;
+        transition:
+          background 0.15s,
+          transform 0.15s;
+      }
+      .dot:hover {
+        background: rgba(255, 255, 255, 0.5);
+      }
+      .dot-ativo {
+        background: #fff !important;
+        transform: scale(1.25);
+      }
+
+      footer {
+        background: var(--green);
+        color: rgba(255, 255, 255, 0.75);
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+      }
+
+      footer .footer-logo {
+        font-family: "Fraunces", serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.4rem;
+      }
+
+      footer .footer-sub {
+        font-size: 13px;
+        margin-bottom: 1.2rem;
+      }
+
+      footer .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        font-size: 13px;
+      }
+
+      footer a {
+        color: var(--green-light);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        color: #fff;
+      }
+
+      footer .footer-copy {
+        margin-top: 1.5rem;
+        font-size: 12px;
+        opacity: 0.5;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── NAVBAR ── -->
+    <nav>
+      <a class="nav-logo" href="#">
+        <!--
+        Logo na navbar — quando tiver:
+        DELETE .nav-logo-placeholder e DESCOMENTE:
+        <img src="fotos/logo.png" alt="VeriVet logo" />
+      -->
+        <div class="nav-logo-placeholder" aria-hidden="true">🐾</div>
+        <span class="nav-brand">VeriVet</span>
+      </a>
+      <!-- 👇 troque o número -->
+      <a
+        class="nav-cta"
+        href="https://wa.me/55DDNÚMEROAQUI"
+        target="_blank"
+        rel="noopener"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+          />
+          <path
+            d="M12 0C5.373 0 0 5.373 0 12c0 2.135.561 4.14 1.535 5.874L.057 23.5a.5.5 0 0 0 .614.612l5.78-1.516A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 0 1-5.194-1.453l-.372-.22-3.427.899.916-3.342-.24-.385A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
+          />
+        </svg>
+        Agendar consulta
+      </a>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+      <div class="hero-text">
+        <span class="hero-tag">
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+            style="width: 13px; height: 13px"
+          >
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"
+            />
+          </svg>
+          Atendimento domiciliar · Lauro de Freitas
+        </span>
+
+        <h1>
+          Saúde e cuidado<br />para o seu <em>pet</em>,<br />onde você estiver
+        </h1>
+
+        <p class="hero-sub">
+          Atendimento veterinário especializado no conforto da sua casa.
+          Microchipagem, clínica geral, felinos e muito mais.
+        </p>
+
+        <div class="hero-badges">
+          <span class="badge">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            6 anos de experiência
+          </span>
+          <span class="badge">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            Pós-graduada
+          </span>
+          <span class="badge">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            Atendimento a domicílio
+          </span>
+        </div>
+
+        <div class="cta-group">
+          <!-- 👇 troque o número -->
+          <a
+            class="btn btn-whatsapp"
+            href="https://wa.me/55DDNÚMEROAQUI"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+              />
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12c0 2.135.561 4.14 1.535 5.874L.057 23.5a.5.5 0 0 0 .614.612l5.78-1.516A11.95 11.95 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.95 9.95 0 0 1-5.194-1.453l-.372-.22-3.427.899.916-3.342-.24-.385A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
+              />
+            </svg>
+            WhatsApp
+          </a>
+
+          <!-- 👇 troque o @ -->
+          <a
+            class="btn btn-instagram"
+            href="https://instagram.com/SEUPERFIL_AQUI"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"
+              />
+            </svg>
+            Instagram
+          </a>
+
+          <!-- 👇 troque o número -->
+          <a class="btn btn-ligar" href="tel:+55DDNÚMEROAQUI">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12 19.79 19.79 0 0 1 1.08 3.4 2 2 0 0 1 3.05 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+            Ligar
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-circle">
+          <img src="./assets/Logo.png" alt="VeriVet" />
+        </div>
+        <div class="hero-pill">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          </svg>
+          Atendimento domiciliar
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VÍDEOS ── -->
+    <section class="video-section">
+      <div class="video-inner">
+        <p class="section-label">Conheça o trabalho</p>
+        <h2>Veja como cuidamos<br />do seu pet</h2>
+
+        <div class="carousel">
+          <div class="carousel-player">
+            <video
+              id="carousel-video"
+              playsinline
+              controls
+              style="
+                width: 100%;
+                display: block;
+                border-radius: 12px;
+                background: #000;
+              "
+            ></video>
+          </div>
+
+          <div class="carousel-controls">
+            <button
+              class="carousel-btn"
+              id="btn-prev"
+              aria-label="Vídeo anterior"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+
+            <span class="carousel-counter" id="carousel-counter">1 / 10</span>
+
+            <button
+              class="carousel-btn"
+              id="btn-next"
+              aria-label="Próximo vídeo"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            class="carousel-dots"
+            id="carousel-dots"
+            aria-hidden="true"
+          ></div>
+        </div>
+
+        <script>
+          const VIDEOS = [
+            { src: "./assets/video1.mp4", titulo: "Com a Mel 🐶" },
+            { src: "./assets/video2.mp4", titulo: "Amor pelos felinos 🐱" },
+            { src: "./assets/video3.mp4", titulo: "Cada pet é único 🐾" },
+            { src: "./assets/video4.mp4", titulo: "Cuidado de verdade 💚" },
+            { src: "./assets/video5.mp4", titulo: "Atenção individualizada" },
+            { src: "./assets/video6.mp4", titulo: "Seu pet em boas mãos" },
+            { src: "./assets/video7.mp4", titulo: "Carinho em cada consulta" },
+          ];
+
+          let atual = 0;
+
+          const videoEl = document.getElementById("carousel-video");
+          const counter = document.getElementById("carousel-counter");
+          const dotsWrap = document.getElementById("carousel-dots");
+          const btnPrev = document.getElementById("btn-prev");
+          const btnNext = document.getElementById("btn-next");
+
+          function carregarVideo(index) {
+            videoEl.pause();
+            videoEl.src = VIDEOS[index].src;
+            videoEl.load();
+            counter.textContent = `${index + 1} / ${VIDEOS.length}`;
+            atualizarDots(index);
+            atualizarBotoes(index);
+          }
+
+          function atualizarDots(index) {
+            dotsWrap.querySelectorAll(".dot").forEach((d, i) => {
+              d.classList.toggle("dot-ativo", i === index);
+            });
+          }
+
+          function atualizarBotoes(index) {
+            btnPrev.disabled = index === 0;
+            btnNext.disabled = index === VIDEOS.length - 1;
+          }
+
+          VIDEOS.forEach((_, i) => {
+            const dot = document.createElement("button");
+            dot.className = "dot";
+            dot.setAttribute("aria-label", `Ir para vídeo ${i + 1}`);
+            dot.addEventListener("click", () => {
+              atual = i;
+              carregarVideo(atual);
+            });
+            dotsWrap.appendChild(dot);
+          });
+
+          btnPrev.addEventListener("click", () => {
+            if (atual > 0) {
+              atual--;
+              carregarVideo(atual);
+            }
+          });
+          btnNext.addEventListener("click", () => {
+            if (atual < VIDEOS.length - 1) {
+              atual++;
+              carregarVideo(atual);
+            }
+          });
+
+          carregarVideo(0);
+        </script>
+      </div>
+    </section>
+
+    <!-- ── SERVIÇOS ── -->
+    <section class="section">
+      <p class="section-label">O que oferecemos</p>
+      <h2 class="section-title">Nossos serviços</h2>
+
+      <div class="services-grid">
+        <!-- SERVIÇO 1 — Microchipagem -->
+        <div class="service-card">
+          <img
+            class="service-img"
+            src="./assets/Microchipagem.jpg"
+            alt="Microchipagem em cães e gatos"
+          />
+          <div class="service-body">
+            <span class="service-icon" aria-hidden="true">🔬</span>
+            <h3 class="service-title">Microchipagem</h3>
+            <p class="service-desc">
+              Identificação segura e permanente para cães e gatos. Procedimento
+              rápido, seguro e indolor — proteção para quem você ama.
+            </p>
+          </div>
+        </div>
+
+        <!-- SERVIÇO 2 — Clínica Geral -->
+        <div class="service-card">
+          <img
+            class="service-img"
+            src="./assets/Consulta.png"
+            alt="Consulta veterinária"
+          />
+          <div class="service-body">
+            <span class="service-icon" aria-hidden="true">🩺</span>
+            <h3 class="service-title">Clínica geral</h3>
+            <p class="service-desc">
+              Consultas, vacinas, vermifugação e acompanhamento da saúde do seu
+              pet com toda a atenção que ele merece.
+            </p>
+          </div>
+        </div>
+
+        <!-- SERVIÇO 3 — Felinos e Oncologia -->
+        <div class="service-card">
+          <img
+            class="service-img"
+            src="./assets/Felino.png"
+            alt="Especialidade felina"
+          />
+          <div class="service-body">
+            <span class="service-icon" aria-hidden="true">🐱</span>
+            <h3 class="service-title">Especialidade felina</h3>
+            <p class="service-desc">
+              Pós-graduada em cães e gatos, com especialização em andamento em
+              Clínica Médica de Felinos e Oncologia Veterinária.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DIFERENCIAIS ── -->
+    <section class="diferenciais">
+      <div class="dif-inner">
+        <p class="section-label">Por que escolher a VeriVet</p>
+        <h2 class="section-title">
+          Cuidado de verdade,<br />onde seu pet se sente bem
+        </h2>
+
+        <div class="dif-grid">
+          <div class="dif-card">
+            <div class="icon-wrap">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+            <h4>Atendimento domiciliar</h4>
+            <p>
+              Seu pet fica no conforto de casa, sem estresse de transporte ou
+              sala de espera.
+            </p>
+          </div>
+          <div class="dif-card">
+            <div class="icon-wrap">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </div>
+            <h4>6 anos de formada</h4>
+            <p>
+              Experiência sólida e formação contínua para oferecer o melhor
+              diagnóstico.
+            </p>
+          </div>
+          <div class="dif-card">
+            <div class="icon-wrap">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                />
+              </svg>
+            </div>
+            <h4>Atenção individualizada</h4>
+            <p>
+              Cada consulta com tempo, carinho e foco total no seu animal de
+              estimação.
+            </p>
+          </div>
+          <div class="dif-card">
+            <div class="icon-wrap">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h4>Procedimento seguro</h4>
+            <p>
+              Equipamentos adequados e protocolos rigorosos para a segurança do
+              seu pet.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MAPA ── -->
+    <section class="section map-section">
+      <p class="section-label">Onde estamos</p>
+      <h2 class="section-title">Lauro de Freitas, BA</h2>
+      <div class="map-address">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+          />
+          <circle cx="12" cy="9" r="2.5" />
+        </svg>
+        Alto de Vila Praiana, 36 — Vila Praiana, Lauro de Freitas - BA
+      </div>
+
+      <div class="map-wrapper">
+        <!--
+        MAPA:
+        1. Acesse maps.google.com e pesquise o endereço
+        2. Clique em "Compartilhar" → "Incorporar um mapa"
+        3. Copie o <iframe> e SUBSTITUA o .map-placeholder abaixo
+        4. Adicione style="width:100%;height:100%;border:0;display:block;" no iframe
+      -->
+        <div class="map-placeholder">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+            />
+            <circle cx="12" cy="9" r="2.5" />
+          </svg>
+          Substitua pelo iframe do Google Maps<br />
+          <span style="font-size: 11px; opacity: 0.6"
+            >(instruções no comentário acima)</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ── RODAPÉ ── -->
+    <footer>
+      <p class="footer-logo">VeriVet 🐾</p>
+      <p class="footer-sub">Consultório Veterinário · Lauro de Freitas, BA</p>
+      <div class="footer-links">
+        <!-- 👇 troque os dados -->
+        <a href="https://wa.me/55DDNÚMEROAQUI" target="_blank" rel="noopener"
+          >WhatsApp</a
+        >
+        <a
+          href="https://instagram.com/SEUPERFIL_AQUI"
+          target="_blank"
+          rel="noopener"
+          >Instagram</a
+        >
+        <a href="tel:+55DDNÚMEROAQUI">Ligar</a>
+      </div>
+      <p class="footer-copy">© 2024 VeriVet · Todos os direitos reservados</p>
+    </footer>
+  </body>
+</html>
